@@ -1,6 +1,10 @@
 import {Box} from '@mui/material'
 import { useState } from 'react';
+import {Link} from 'react-router-dom';
 import '../index.css'
+import Slider from '../../public/assets/img/slider.webp'
+import Slider02 from '../../public/assets/img/slide02.webp'
+import { background } from 'storybook/internal/theming';
 
 
 export default function Heros() {
@@ -8,22 +12,33 @@ export default function Heros() {
     const slides = [
         {
             className: 'hero hero_slide01',
-            style: { backgroundColor: 'green', display:'flex', flexDirection:'column', justifyContent:'center', alignItems:'baseline'},
-            content: 'Bienvenue sur notre site' // Texte pour la slide 1
+            style: { background: `url(${Slider})`, backgroundSize: 'cover',backgroundPosition:'center', display:'flex', flexDirection:'column', justifyContent:'center', alignItems:'baseline'},
+            content: 'Votre partenaire comptable de confiance, ici et ailleurs', // Texte pour la slide 1
+            paragraph: 'Chez 2BN International, nous aidons entreprises, professionnels et institutions à structurer leur avenir financier avec rigueur, clarté et vision. De la comptabilité locale à l’expansion internationale, nous sommes à vos côtés à chaque étape.',
+            buttonText:'En savoir plus',
+            LinkTo:'/about'
+            
         },
         {
             className: 'hero hero_slide02',
-            style: { backgroundColor: 'blue' },
-            content: 'Découvrez nos services' // Texte pour la slide 2
+            style: { background: `url(${Slider02})`, backgroundSize: 'cover',backgroundPosition:'center', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'baseline'},
+            content: 'Découvrez nos services', // Texte pour la slide 2
+            paragraph: "2BN International vous offre une solution complète pour sécuriser, développer et pérenniser votre activité en Afrique et à l'international",
+            buttonText:'En savoir plus',
+            LinkTo:'/industries'
         },
-        {
+       /* {
             className: 'hero hero_slide03',
             style: { backgroundColor: 'red' },
-            content: 'Contactez-nous !' // Texte pour la slide 3
-        }
+            content: 'Contactez-nous !', // Texte pour la slide 3
+            paragraph: 'tt',
+            buttonText:''
+        }*/
     ];
 
     const [activeIndex, setActiveIndex] = useState(0);
+
+    
 
     const goToNext = () => {
         if (activeIndex < slides.length - 1) {
@@ -38,9 +53,8 @@ export default function Heros() {
     };
 
     return (
-        <Box className='heros_container' sx={{position:'relative', height: '80vh', width:'100%', overflow:'hidden'}}>
+        <Box className='heros_container' sx={{position:'relative', height: '90vh', width:'100%', overflow:'hidden'}}>
             
-            {/* Le conteneur des slides. Il ne bouge plus. */}
             <div 
                 className="slides-container"
                 style={{
@@ -49,18 +63,15 @@ export default function Heros() {
                 }}
             >
                 {slides.map((slide, index) => {
-                    // On détermine le style de chaque slide individuellement
                     const slideStyle = {
                         height: '100%', 
                         width: '100%', 
                         flexShrink: 0,
-                        transition: 'margin-left 0.5s ease-in-out', // Animation sur chaque slide
+                        transition: 'margin-left 0.5s ease-in-out', 
                         ...slide.style
                     };
 
-                    // C'est ici que votre logique est appliquée :
-                    // Si l'index de cette slide est plus petit que l'index actif,
-                    // on la décale vers la gauche.
+
                     if (index < activeIndex) {
                         slideStyle.marginLeft = '-100%';
                     }
@@ -72,13 +83,20 @@ export default function Heros() {
                             style={slideStyle}
                         >
                             <h1 style={{color: 'white', textAlign: 'center', fontSize: '3rem'}}>{slide.content}</h1>
+                            <p className='slide_text' style={{color: 'white', textAlign: 'center', fontSize: '1rem'}}>{slide.paragraph}</p>
+                            {slide.buttonText && slide.LinkTo && (
+                                <Link to={slide.LinkTo}>
+                                    <button className='btn' style={{display: 'block', margin: '20px 0', padding: '13px 35px', fontSize: '1rem'}}>
+                                        {slide.buttonText}
+                                    </button>
+                                </Link>
+                            )}
                         </div>
                     );
                 })}
             </div>
 
-            {/* Les boutons de navigation ne changent pas */}
-            <div className='navigator_slide' style={{position:'absolute', backgroundColor:'rgba(0,0,0,0.5)', color: 'white', borderRadius: '10px', margin: 0,padding: '10px',left: '90%',top: '60%', transform: 'translateY(-10%)', display: 'flex', gap: '10px'}}>
+            <div className='navigator_slide' style={{position:'absolute', backgroundColor:'rgba(0,0,0,0.5)', color: 'white', borderRadius: '10px', margin: 0,padding: '10px',left: '90%',top: '60%', transform: 'translateY(-10%)', display: 'flex', gap: '10px',zIndex:80}}>
                 <span id='prev' onClick={goToPrev} style={{cursor: 'pointer', userSelect: 'none'}}>❮</span>
                 <span id='next' onClick={goToNext} style={{cursor: 'pointer', userSelect: 'none'}}>❯</span>
             </div>
